@@ -48,9 +48,7 @@ export function getReorderedGoods(
 }
 
 export const App: React.FC = () => {
-  const [sortType, setSortType] = useState<SortType>(
-    SortType.NONE,
-  );
+  const [sortType, setSortType] = useState<SortType>(SortType.NONE);
 
   const [isReversed, setIsReversed] = useState(false);
 
@@ -59,8 +57,7 @@ export const App: React.FC = () => {
     isReversed,
   });
 
-  const isOriginalOrder =
-    sortType === SortType.NONE && !isReversed;
+  const isOriginalOrder = sortType === SortType.NONE && !isReversed;
 
   const reset = () => {
     setSortType(SortType.NONE);
@@ -92,20 +89,14 @@ export const App: React.FC = () => {
 
         <button
           type="button"
-          className={`button is-warning ${
-            !isReversed ? 'is-light' : ''
-          }`}
+          className={`button is-warning ${!isReversed ? 'is-light' : ''}`}
           onClick={() => setIsReversed(current => !current)}
         >
           Reverse
         </button>
 
         {!isOriginalOrder && (
-          <button
-            type="button"
-            className="button is-danger"
-            onClick={reset}
-          >
+          <button type="button" className="button is-danger" onClick={reset}>
             Reset
           </button>
         )}
