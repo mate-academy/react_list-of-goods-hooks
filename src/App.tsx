@@ -5,9 +5,10 @@ import { useState } from 'react';
 import { SortButton } from './components/SortButton';
 import { List } from './components/List';
 
-enum SortTypes {
+enum SortType {
   ALPHABET = 'alphabet',
   LENGTH = 'length',
+  DEFAULT = 'default',
 }
 
 export const goodsFromServer = [
@@ -23,14 +24,14 @@ export const goodsFromServer = [
   'Garlic',
 ];
 
-const sortGoodsBy = (goods: string[], query: SortTypes) => {
+const sortGoodsBy = (goods: string[], query: SortType) => {
   const copyOfGoods = [...goods];
 
   switch (query) {
-    case SortTypes.ALPHABET:
+    case SortType.ALPHABET:
       return copyOfGoods.sort((a, b) => a.localeCompare(b));
 
-    case SortTypes.LENGTH:
+    case SortType.LENGTH:
       return copyOfGoods.sort((a, b) => a.length - b.length);
 
     default:
@@ -42,7 +43,7 @@ export const App: React.FC = () => {
   const [visibleGood, setVisibleGood] = useState(goodsFromServer);
   const [isReversed, setIsReversed] = useState(false);
   const [activeResetButton, setActiveResetButton] = useState(false);
-  const [activeSort, setActiveSort] = useState<SortTypes | null>(null);
+  const [activeSort, setActiveSort] = useState<SortType>(SortType.DEFAULT);
 
   const goodsToShow: string[] = isReversed
     ? [...visibleGood].reverse()
@@ -53,22 +54,22 @@ export const App: React.FC = () => {
       <div className="buttons">
         <SortButton
           colorClass="is-info"
-          isActive={activeSort === SortTypes.ALPHABET}
+          isActive={activeSort === SortType.ALPHABET}
           onClick={() => {
-            setVisibleGood(sortGoodsBy(visibleGood, SortTypes.ALPHABET));
+            setVisibleGood(sortGoodsBy(visibleGood, SortType.ALPHABET));
             setActiveResetButton(true);
-            setActiveSort(SortTypes.ALPHABET);
+            setActiveSort(SortType.ALPHABET);
           }}
           label="Sort alphabetically"
         />
 
         <SortButton
           colorClass="is-success"
-          isActive={activeSort === SortTypes.LENGTH}
+          isActive={activeSort === SortType.LENGTH}
           onClick={() => {
-            setVisibleGood(sortGoodsBy(visibleGood, SortTypes.LENGTH));
+            setVisibleGood(sortGoodsBy(visibleGood, SortType.LENGTH));
             setActiveResetButton(true);
-            setActiveSort(SortTypes.LENGTH);
+            setActiveSort(SortType.LENGTH);
           }}
           label="Sort by length"
         />
@@ -90,7 +91,7 @@ export const App: React.FC = () => {
               setVisibleGood(goodsFromServer);
               setIsReversed(false);
               setActiveResetButton(false);
-              setActiveSort(null);
+              setActiveSort(SortType.DEFAULT);
             }}
             label="Reset"
           />
