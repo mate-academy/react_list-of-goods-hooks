@@ -1,6 +1,14 @@
 import React from 'react';
 import 'bulma/css/bulma.css';
 import './App.scss';
+import { useState } from 'react';
+import { SortButton } from './components/SortButton';
+import { List } from './components/List';
+
+enum SortTypes {
+  ALPHABET = 'alphabet',
+  LENGTH = 'length',
+}
 
 export const goodsFromServer = [
   'Dumplings',
@@ -15,37 +23,81 @@ export const goodsFromServer = [
   'Garlic',
 ];
 
+const sortGoodsBy = (goods: string[], query: SortTypes) => {
+  const copyOfGoods = [...goods];
+
+  switch (query) {
+    case SortTypes.ALPHABET:
+      return copyOfGoods.sort((a, b) => a.localeCompare(b));
+
+    case SortTypes.LENGTH:
+      return copyOfGoods.sort((a, b) => a.length - b.length);
+
+    default:
+      return goods;
+  }
+};
+
 export const App: React.FC = () => {
+  const [visibleGood, setVisibleGood] = useState(goodsFromServer);
+  const [isReversed, setIsReversed] = useState(false);
+  const [activeResetButton, setActiveResetButton] = useState(false);
+  const [activeSort, setActiveSort] = useState<SortTypes | null>(null);
+
+  const goodsToShow: string[] = isReversed
+    ? [...visibleGood].reverse()
+    : visibleGood;
+
   return (
     <div className="section content">
       <div className="buttons">
-        <button type="button" className="button is-info is-light">
-          Sort alphabetically
-        </button>
+        <SortButton
+          colorClass="is-info"
+          isActive={activeSort === SortTypes.ALPHABET}
+          onClick={() => {
+            setVisibleGood(sortGoodsBy(visibleGood, SortTypes.ALPHABET));
+            setActiveResetButton(true);
+            setActiveSort(SortTypes.ALPHABET);
+          }}
+          label="Sort alphabetically"
+        />
 
-        <button type="button" className="button is-success is-light">
-          Sort by length
-        </button>
+        <SortButton
+          colorClass="is-success"
+          isActive={activeSort === SortTypes.LENGTH}
+          onClick={() => {
+            setVisibleGood(sortGoodsBy(visibleGood, SortTypes.LENGTH));
+            setActiveResetButton(true);
+            setActiveSort(SortTypes.LENGTH);
+          }}
+          label="Sort by length"
+        />
 
-        <button type="button" className="button is-warning is-light">
-          Reverse
-        </button>
+        <SortButton
+          colorClass="is-warning"
+          isActive={isReversed}
+          onClick={() => {
+            setIsReversed(!isReversed);
+          }}
+          label="Reverse"
+        />
 
-        <button type="button" className="button is-danger is-light">
-          Reset
-        </button>
+        {(isReversed || activeResetButton) && (
+          <SortButton
+            colorClass="is-danger"
+            isActive={isReversed || activeResetButton}
+            onClick={() => {
+              setVisibleGood(goodsFromServer);
+              setIsReversed(false);
+              setActiveResetButton(false);
+              setActiveSort(null);
+            }}
+            label="Reset"
+          />
+        )}
       </div>
 
-      <ul>
-        <ul>
-          <li data-cy="Good">Dumplings</li>
-          <li data-cy="Good">Carrot</li>
-          <li data-cy="Good">Eggs</li>
-          <li data-cy="Good">Ice cream</li>
-          <li data-cy="Good">Apple</li>
-          <li data-cy="Good">...</li>
-        </ul>
-      </ul>
+      <List list={goodsToShow} />
     </div>
   );
 };
