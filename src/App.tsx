@@ -23,7 +23,7 @@ enum SortType {
 }
 
 interface FilterParams {
-  sortType: SortType | undefined;
+  sortType: SortType;
   sortDescending: boolean;
 }
 
@@ -52,7 +52,7 @@ function getFilteredGoods(
 }
 
 export const App: React.FC = () => {
-  const [sortType, setSortType] = useState<SortType | undefined>();
+  const [sortType, setSortType] = useState<SortType>(SortType.Default);
   const [sortDescending, setDescending] = useState(false);
 
   const goods = getFilteredGoods(goodsFromServer, { sortType, sortDescending });
