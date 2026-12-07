@@ -16,18 +16,18 @@ export const goodsFromServer = [
   'Garlic',
 ];
 
-enum SorType {
+enum SortType {
   Length = 'length',
   Alphabet = 'alphabet',
   Default = '',
 }
 
 interface FilterParams {
-  sortType: SorType | undefined;
+  sortType: SortType | undefined;
   sortDescending: boolean;
 }
 
-function goodsResult(
+function getFilteredGoods(
   goods: string[],
   { sortType, sortDescending }: FilterParams,
 ) {
@@ -36,10 +36,10 @@ function goodsResult(
   if (sortType) {
     result.sort((good1, good2) => {
       switch (sortType) {
-        case SorType.Alphabet:
+        case SortType.Alphabet:
           return good1.localeCompare(good2);
 
-        case SorType.Length:
+        case SortType.Length:
           return good1.length - good2.length;
 
         default:
@@ -52,10 +52,10 @@ function goodsResult(
 }
 
 export const App: React.FC = () => {
-  const [sortType, setSortType] = useState<SorType | undefined>();
+  const [sortType, setSortType] = useState<SortType | undefined>();
   const [sortDescending, setDescending] = useState(false);
 
-  const goods = goodsResult(goodsFromServer, { sortType, sortDescending });
+  const goods = getFilteredGoods(goodsFromServer, { sortType, sortDescending });
   const isChanged = goods.every(
     (good, index) => good === goodsFromServer[index],
   );
@@ -66,10 +66,10 @@ export const App: React.FC = () => {
         <button
           type="button"
           className={cn('button', 'is-info', {
-            'is-light': sortType !== 'alphabet',
+            'is-light': sortType !== SortType.Alphabet,
           })}
           onClick={() => {
-            setSortType(SorType.Alphabet);
+            setSortType(SortType.Alphabet);
           }}
         >
           Sort alphabetically
@@ -78,10 +78,10 @@ export const App: React.FC = () => {
         <button
           type="button"
           className={cn('button', 'is-success', {
-            'is-light': sortType !== 'length',
+            'is-light': sortType !== SortType.Length,
           })}
           onClick={() => {
-            setSortType(SorType.Length);
+            setSortType(SortType.Length);
           }}
         >
           Sort by length
@@ -104,7 +104,7 @@ export const App: React.FC = () => {
             type="button"
             className={cn('button', 'is-danger', 'is-light')}
             onClick={() => {
-              setSortType(SorType.Default);
+              setSortType(SortType.Default);
               setDescending(false);
             }}
           >
