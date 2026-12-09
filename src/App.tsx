@@ -15,17 +15,23 @@ export const goodsFromServer = [
   'Garlic',
 ];
 
+enum SortType {
+  Alphabet,
+  Length,
+  Default,
+}
+
 export const App = () => {
-  const [sortField, setSortField] = useState('');
-  const [isReversed, setIsReversed] = useState(false);
+  const [sortField, setSortField] = useState<SortType>(SortType.Default);
+  const [isReversed, setIsReversed] = useState<boolean>(false);
 
   const visibleGoods = [...goodsFromServer];
 
-  if (sortField === 'alphabet') {
+  if (sortField === SortType.Alphabet) {
     visibleGoods.sort((good1, good2) => good1.localeCompare(good2));
   }
 
-  if (sortField === 'length') {
+  if (sortField === SortType.Length) {
     visibleGoods.sort((good1, good2) => good1.length - good2.length);
   }
 
@@ -37,17 +43,17 @@ export const App = () => {
     <div className="section content">
       <div className="buttons">
         <button
-          onClick={() => setSortField('alphabet')}
+          onClick={() => setSortField(SortType.Alphabet)}
           type="button"
-          className={`button is-info ${sortField === 'alphabet' ? '' : 'is-light'}`}
+          className={`button is-info ${sortField === SortType.Alphabet ? '' : 'is-light'}`}
         >
           Sort alphabetically
         </button>
 
         <button
-          onClick={() => setSortField('length')}
+          onClick={() => setSortField(SortType.Length)}
           type="button"
-          className={`button is-success ${sortField === 'length' ? '' : 'is-light'}`}
+          className={`button is-success ${sortField === SortType.Length ? '' : 'is-light'}`}
         >
           Sort by length
         </button>
@@ -60,10 +66,10 @@ export const App = () => {
           Reverse
         </button>
 
-        {(sortField !== '' || isReversed) && (
+        {(sortField !== SortType.Default || isReversed) && (
           <button
             onClick={() => {
-              setSortField('');
+              setSortField(SortType.Default);
               setIsReversed(false);
             }}
             type="button"
