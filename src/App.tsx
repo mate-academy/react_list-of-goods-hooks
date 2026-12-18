@@ -30,9 +30,9 @@ export const App: React.FC = () => {
 
   visibleGoods = [...visibleGoods].sort((good1, good2) => {
     switch (sortField) {
-      case 'alphabet':
+      case SortType.ALPHABET:
         return good1.localeCompare(good2);
-      case 'length':
+      case SortType.LENGTH:
         return good1.length - good2.length;
 
       default:
