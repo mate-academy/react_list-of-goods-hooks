@@ -1,11 +1,12 @@
-import { Good } from '../Good/Good';
+import { DisplayGood } from '../Good/Good';
 import { Props } from '../Types/GoodListProp';
+import React from 'react';
 
-export const GoodsList: React.FC<Props> = ({ goods }) => {
+export const DisplayGoodsList: React.FC<Props> = ({ goods }) => {
   return (
     <ul>
       {goods.map(good => (
-        <Good key={good} good={good} />
+        <DisplayGood key={good} good={good} />
       ))}
     </ul>
   );

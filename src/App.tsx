@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import 'bulma/css/bulma.css';
 import './App.scss';
-import { GoodsList } from './GoodsList/GoodsList';
+import { DisplayGoodsList } from './GoodsList/GoodsList';
 import { SortType } from './Types/SortType';
 import { Goods } from './Types/Good';
 import { Reverse } from './Types/Reverse';
 
-export const goodsFromServer: Goods = [
+export const goodsFromServer: Goods[] = [
   'Dumplings',
   'Carrot',
   'Eggs',
@@ -19,7 +19,11 @@ export const goodsFromServer: Goods = [
   'Garlic',
 ];
 
-function sortedList(goods: Goods, trigger: SortType, reverseTrigger: Reverse) {
+function sortListOfGood(
+  goods: Goods[],
+  trigger: SortType,
+  reverseTrigger: Reverse,
+) {
   const result = [...goods].sort((good1, good2) => {
     switch (trigger) {
       case SortType.SORT_ALPHABETICALLY:
@@ -44,7 +48,7 @@ export const App: React.FC = () => {
   const [trigger, setTrigger] = useState<SortType>(SortType.DEFAULT);
   const [isReversed, setIsReversed] = useState(false);
 
-  const listToUse = sortedList(goodsFromServer, trigger, isReversed);
+  const listToUse = sortListOfGood(goodsFromServer, trigger, isReversed);
 
   return (
     <div className="section content">
@@ -101,7 +105,7 @@ export const App: React.FC = () => {
         )}
       </div>
 
-      <GoodsList goods={listToUse} />
+      <DisplayGoodsList goods={listToUse} />
     </div>
   );
 };

@@ -1,1 +1,11 @@
-export type Goods = string[];
+export type Goods =
+  | 'Dumplings'
+  | 'Carrot'
+  | 'Eggs'
+  | 'Ice cream'
+  | 'Apple'
+  | 'Bread'
+  | 'Fish'
+  | 'Honey'
+  | 'Jam'
+  | 'Garlic';
