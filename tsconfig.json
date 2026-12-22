@@ -1,5 +1,10 @@
 {
   "extends": "@mate-academy/students-ts-config",
+  "compilerOptions": {
+    "ignoreDeprecations": "5.0",
+    "moduleResolution": "bundler",
+    "target": "ES2020"
+  },
   "include": [
     "src"
   ]
